@@ -38,8 +38,12 @@ If data comes in all in one folder without being splitted into train and validat
 **2) Contrust the Neural network for evaluation (train and validate).**<br />
 DL4JRA also supports two types of network configuration, Multilayer Configuration or ComputationGraph Configuration. Both are used for construction and does similar works just required input parameters are a little different. <br /><br />
 _a). Multilayer Configuration Network_ <br />
-> `MultiLayer(S) ->  MultiLayer Config -> ... layer nodes ... -> OutputLayer node -> I.Type node -> Multilayer Construct node -> Train -> Validate -> Export node `<br />
+> `MultiLayer(S) ->  MultiLayer Config -> ... layer nodes ... -> OutputLayer node -> I.Type node -> Multilayer Construct node -> Train -> Validate -> Export node `<br /> 
+![image](https://user-images.githubusercontent.com/95666299/153836735-fdcda6c2-083e-4173-8faa-7df8a840c505.png)<br /> 
+NOTE: Export node can only be used in Multilayer config network & nodes name after droping to the canvas shows different name as before when it was on tool bar.
 
 _b). ComputationGraph Configuration Network_ <br />
-> `ComputationGraph (S) ->  ComputationGraph Config -> ... layer nodes ... -> Rnn OutputLayer node -> ComputationGraph Construct node -> Train -> Validate -> EvaluateModel `<br />
+> `ComputationGraph (S) ->  ComputationGraph Config -> Add Input node -> Set Output node -> ... layer nodes ... -> Rnn OutputLayer node -> ComputationGraph Construct node -> Train -> Validate -> EvaluateModel `<br />
+![image](https://user-images.githubusercontent.com/95666299/153837436-0e878e39-cc0c-4430-9ee2-3d05c80ea8b6.png)<br />
+NOTE: EvaluateModel node can only be used in ComputationGraph config network & nodes name after droping to the canvas shows different name as before when it was on tool bar.
 
