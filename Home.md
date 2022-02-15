@@ -2,8 +2,10 @@
 
 ***
 
-## FIVE MAIN COMPONENTS
+<br><br>
+## **DL4JRA Features**
 ![image](https://user-images.githubusercontent.com/95666299/153817834-b9aa7d10-59bb-4061-92b2-2e41db143646.png)
+- [CPU/GPU Backend Switching](#cpugpu-backend-switching)
 - [Dataset Generation Through Webcam](#dataset-generation-through-webcam)
 - [Constructing Neural Network & Segmentation with drag and drop features](#constructing-neural-network--segmentation)
     - [Controls, node details and constructing newtworks using DL4JRA](#network-samples-using-dl4jra-duplicates-network-from-cdle-tranninglabs)
@@ -11,6 +13,19 @@
 - [Object Classification Deployment](#object-classification-deployment)
 - [MQTT Signalling and Output](#mqtt-signalling-and-output)
 
+
+## **CPU/GPU Backend Switching**
+For enabling different backends at runtime, users can set the priority with the environment via environment variable
+<!-- omit in toc -->
+### **Windows (cmd)**
+```
+> SETX BACKEND_PRIORITY_CPU (NUMBER)
+> SETX BACKEND_PRIORITY_GPU (NUMBER)
+```
+To check which backend is used, the simplest approach is to look the at the "Backend section" located in "NN & Segmentation", "Object Detection" and "Object Classification" page.
+![image](https://user-images.githubusercontent.com/95666299/154024740-4d359d60-5fb7-4846-aff3-61d960fc46e5.png)
+
+<br><br>
 
 ***
 
@@ -71,6 +86,9 @@ NOTE: EvaluateModel node can only be used in ComputationGraph config network & n
 - drag and drop nodes from tool panel to canvas.
 - double click on dropped nodes to configure details.
 - click on any dropped nodes, and backspace to delete any drop nodes.
+- click on CONSTRUCT button to run the network built.
+![image](https://user-images.githubusercontent.com/95666299/154024976-ddf116ee-2070-42d1-b91d-b5ff16b710c4.png)
+
 
 **1). Segmentation**<br /> 
 
