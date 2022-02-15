@@ -6,17 +6,23 @@
 ![image](https://user-images.githubusercontent.com/95666299/153817834-b9aa7d10-59bb-4061-92b2-2e41db143646.png)
 - [Dataset Generation Through Webcam](#dataset-generation-through-webcam)
 - [Constructing Neural Network & Segmentation with drag and drop features](#constructing-neural-network--segmentation)
+    - [Controls, node details and constructing newtworks using DL4JRA](#network-samples-using-dl4jra-duplicates-network-from-cdle-tranninglabs)
 - [Object Detection using Pretrained Model (Tiny Yolo or Yolo v2 from Zoo Model)](#network-samples-using-dl4jra-duplicates-network-from-cdle-tranninglabs)
-- Object Classification Deployment
-- MQTT Signalling and Output
+- [Object Classification Deployment](#object-classification-deployment)
+- [MQTT Signalling and Output](#mqtt-signalling-and-output)
 
 
 ***
 
 ## Dataset Generation Through Webcam
-![image](https://user-images.githubusercontent.com/95666299/153818820-de114f37-d15e-4f1f-94da-08bdc37b5289.png)
-A straight foward page, where user could edit the image width and height and use a cam to generate images and save it into the location desired.
+Watch a [DEMO](https://drive.google.com/file/d/1wDlsO9H4agwKgXQEYtUcKj568qrJj8q6/view?usp=sharing) about dataset generation using DL4JRA.
+1. Navigate to "GENERATE DATASET" section from main page.
+2. Configure the dimension (width & height) of images, number of image to take and the location (directory) to save.
+3. Select a camera/webcam/video source.
+4. Click on Screenshot button.
 
+![image](https://user-images.githubusercontent.com/95666299/153818820-de114f37-d15e-4f1f-94da-08bdc37b5289.png)
+<br><br>
 
 ***
 
@@ -61,6 +67,11 @@ NOTE: EvaluateModel node can only be used in ComputationGraph config network & n
 
 
 ### Network samples using DL4JRA duplicates network from [cdle-tranninglabs](https://github.com/CertifaiAI/cdle-traininglabs)<br /> 
+**Controls**<br /> 
+- drag and drop nodes from tool panel to canvas.
+- double click on dropped nodes to configure details.
+- click on any dropped nodes, and backspace to delete any drop nodes.
+
 **1). Segmentation**<br /> 
 
 Using all nodes shown below to duplicate the same network from [Segmentation sample](https://github.com/CertifaiAI/cdle-traininglabs/tree/main/dl4j-cv-labs/src/main/java/ai/certifai/solution/segmentation/car):<br /> 
@@ -111,3 +122,24 @@ Train node ->
 First user has to select either Tiny Yolo or Yolo v2 as model. Select any cam device.<br />
 Then select one of the three mode STREAMING or LOGGING. RECORDING can be started after streaming starts and user can download the recording through DOWNLOAD RECORDING button <br />
 Video before detection will be shown in middle block, after detection will be shown at the right block.
+
+
+***
+
+## Object Classification Deployment
+**This component only support Multilayer networks.**
+Watch a [DEMO](https://drive.google.com/file/d/1RsEc3KXIONwwNwuCv_lyxfs1fPiTvP5P/view?usp=sharing) about image classification deployment in DL4JRA.
+1. Change the "PATH TO CLASSIFIER" to the file (classifier) location. Users can train and export model through the [CNN](#convolution-neural-network) section.
+2. Click the UPDATE button and wait the server to load the target model.
+3. Configure settings
+    - Change the input width and height to the dimension of training dataset of the classifier
+    - Set the name of labels (in alphabetical order)
+4. Select a camera/webcam/video source.
+5. Hit on START streaming button to start classification.
+![image](https://user-images.githubusercontent.com/95666299/154020953-bfc1b47c-cdbf-4c63-bf59-c62283c6a530.png)
+<br><br>
+
+***
+
+## **MQTT Signalling and Output**
+Watch a [DEMO](https://drive.google.com/file/d/1q5W4WJ1chJealcWQ1v3FkqZ0568MXw9V/view?usp=sharing) about MQTT Signalling in DL4JRA.
