@@ -2,7 +2,6 @@
 
 ***
 
-<br><br>
 ## **DL4JRA Features**
 ![image](https://user-images.githubusercontent.com/95666299/153817834-b9aa7d10-59bb-4061-92b2-2e41db143646.png)
 - [CPU/GPU Backend Switching](#cpugpu-backend-switching)
@@ -65,9 +64,9 @@ _a). Multilayer Configuration Network_ <br />
 NOTE: Export node can only be used in Multilayer config network & nodes name after droping to the canvas shows different name as before when it was on tool bar.<br /> 
 
 _b). ComputationGraph Configuration Network_ <br />
-> `ComputationGraph (S) ->  ComputationGraph Config -> Add Input node -> Set Output node -> ... layer nodes ... -> Rnn OutputLayer node -> ComputationGraph Construct node -> Train -> Validate -> EvaluateModel `<br />
-![image](https://user-images.githubusercontent.com/95666299/153837436-0e878e39-cc0c-4430-9ee2-3d05c80ea8b6.png)<br />
-NOTE: EvaluateModel node can only be used in ComputationGraph config network & nodes name after droping to the canvas shows different name as before when it was on tool bar.<br /> 
+> `ComputationGraph (S) ->  ComputationGraph Config -> Add Input node -> Set Output node -> ... layer nodes ... -> Rnn OutputLayer node -> ComputationGraph Construct node -> Train -> Validate `<br />
+![image](https://user-images.githubusercontent.com/95666299/154034629-cb233b21-d3e4-478e-ad82-b9bcfb7e39d1.png)
+NOTE: Nodes name after droping to the canvas shows different name as before when it was on tool bar.<br /> 
 
 ### Segmentation<br /> 
 **How it works? It consist of two parts also:**<br />
