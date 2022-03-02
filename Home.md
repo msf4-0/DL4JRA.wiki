@@ -3,12 +3,11 @@
 ***
 
 ## **DL4JRA Features**
-![image](https://user-images.githubusercontent.com/95666299/153817834-b9aa7d10-59bb-4061-92b2-2e41db143646.png)
+![image](https://user-images.githubusercontent.com/95666299/156282607-31ff749e-a879-41ce-9be5-6dabcaeaadbd.png)
 - [CPU/GPU Backend Switching](#cpugpu-backend-switching)
 - [Dataset Generation Through Webcam](#dataset-generation-through-webcam)
-- [Constructing Neural Network & Segmentation with drag and drop features](#constructing-neural-network--segmentation)
-    - [Controls, node details and constructing newtworks using DL4JRA](#network-samples-using-dl4jra-duplicates-network-from-cdle-tranninglabs)
-- [Object Detection using Pretrained Model (Tiny Yolo or Yolo v2 from Zoo Model)](#network-samples-using-dl4jra-duplicates-network-from-cdle-tranninglabs)
+- [Construct Neural Network & Segmentation & ReTrain Pretrain model for object detection ](#constructing-neural-network--segmentation)
+- [Object Detection using Pretrained Model (Tiny YOLO)](#object-detection-using-pretrained-model-tiny-yolo)
 - [Object Classification Deployment](#object-classification-deployment)
 - [MQTT Signalling and Output](#mqtt-signalling-and-output)
 
@@ -21,8 +20,8 @@ For enabling different backends at runtime, users can set the priority with the 
 > SETX BACKEND_PRIORITY_CPU (NUMBER)
 > SETX BACKEND_PRIORITY_GPU (NUMBER)
 ```
-To check which backend is used, the simplest approach is to look the at the "Backend section" located in "NN & Segmentation", "Object Detection" and "Object Classification" page.
-![image](https://user-images.githubusercontent.com/95666299/154024740-4d359d60-5fb7-4846-aff3-61d960fc46e5.png)
+To check which backend is used, the simplest approach is to look the at the "Backend section" located in "NN & Segmentation & Retrain Pretrained Model", "Object Detection" and "Object Classification" page.
+![image](https://user-images.githubusercontent.com/95666299/156283023-975244b3-1add-440b-9241-b9ca6c2d75f0.png)
 
 <br><br>
 
@@ -41,7 +40,20 @@ Watch a [DEMO](https://drive.google.com/file/d/1wDlsO9H4agwKgXQEYtUcKj568qrJj8q6
 ***
 
 ## Constructing Neural Network & Segmentation
-### Neural Network
+Three components:<br />
+- [Neural Network](#--neural-network)<br />
+- [Segmentation](#--segmentation)<br />
+- [ReTrain pretrained model for Object Detection](#--retrain-pretrained-model-for-object-detection)<br />
+- [Controls, node details and constructing newtworks using DL4JRA](#--network-samples-using-dl4jra-duplicates-network-from-cdle-tranninglabs)
+
+<br />
+
+### - Neural Network
+Nodes for this component:<br />
+![image](https://user-images.githubusercontent.com/95666299/156284916-bff12d6b-c76d-4a9f-b337-c0454cd0c64d.png)
+![image](https://user-images.githubusercontent.com/95666299/156284922-68e9a59f-8c67-4198-87fa-df60b88d1bc0.png)
+![image](https://user-images.githubusercontent.com/95666299/156284942-8fb0c51c-c831-4709-9846-82da23b4539f.png)<br />
+
 **How it works? There are two parts:**<br />
 `Work with data [load and preprocess(optional)] -> Contrust the Neural network for evaluation (train and validate)`<br />
 
@@ -61,14 +73,19 @@ DL4JRA also supports two types of network configuration, Multilayer Configuratio
 _a). Multilayer Configuration Network_ <br />
 > `MultiLayer(S) ->  MultiLayer Config -> ... layer nodes ... -> OutputLayer node -> I.Type node -> Multilayer Construct node -> Train -> Validate -> Export node `<br /> 
 ![image](https://user-images.githubusercontent.com/95666299/153836735-fdcda6c2-083e-4173-8faa-7df8a840c505.png)<br /> 
-NOTE: Export node can only be used in Multilayer config network & nodes name after droping to the canvas shows different name as before when it was on tool bar.<br /> 
+NOTE: Nodes name after droping to the canvas shows different name as before when it was on tool bar.<br /> 
 
 _b). ComputationGraph Configuration Network_ <br />
 > `ComputationGraph (S) ->  ComputationGraph Config -> Add Input node -> Set Output node -> ... layer nodes ... -> Rnn OutputLayer node -> ComputationGraph Construct node -> Train -> Validate `<br />
 ![image](https://user-images.githubusercontent.com/95666299/154034629-cb233b21-d3e4-478e-ad82-b9bcfb7e39d1.png)
 NOTE: Nodes name after droping to the canvas shows different name as before when it was on tool bar.<br /> 
 
-### Segmentation<br /> 
+<br /><br />
+
+### - Segmentation<br /> 
+Nodes for this component:<br />
+![image](https://user-images.githubusercontent.com/95666299/156284748-8546ba78-14e7-44f9-b728-e54a8e6b084f.png)
+![image](https://user-images.githubusercontent.com/95666299/156284764-3664d0c0-557d-451b-9ec1-33a24bb36d43.png)<br />
 **How it works? It consist of two parts also:**<br />
 `Building Transfer Learning -> Load data and evaluation (train and validate) `<br />
 **1) Building Transfer Learning.** <br />
@@ -77,28 +94,46 @@ NOTE: Nodes name after droping to the canvas shows different name as before when
 
 **2) Load data and evaluation (train and validate).**<br />
 > `Data Start node ->  Setup Iterator node -> Generate Iterator node -> Train -> Validate `<br /> 
-![image](https://user-images.githubusercontent.com/95666299/153974316-1715a012-70fc-49c1-8e60-b50b8102bf83.png)
+![image](https://user-images.githubusercontent.com/95666299/153974316-1715a012-70fc-49c1-8e60-b50b8102bf83.png)<br />
 
+<br /><br />
 
-### Network samples using DL4JRA duplicates network from [cdle-tranninglabs](https://github.com/CertifaiAI/cdle-traininglabs)<br /> 
+### - ReTrain pretrained model for Object Detection<br /> 
+Nodes for this component:<br />
+![image](https://user-images.githubusercontent.com/95666299/156284800-19e7af72-1fc4-4862-9588-f5a357bf7b2c.png)
+![image](https://user-images.githubusercontent.com/95666299/156284813-2c299ce5-fcc2-4b06-b7c2-39e8cc0036e2.png)<br />
+**How it works? It consist of two parts also:**<br />
+`Obeject Detection Dataset -> Train Pretrained model `<br />
+
+**1) Obeject Detection Dataset.** <br />
+> `Dataset ODetection(S) ->  Load Dataset ODetection node -> Dataset Iterator Odetection node <br />`
+![image](https://user-images.githubusercontent.com/95666299/156282549-3b7fadff-5bb2-4982-a4b0-9d36413f613e.png)<br />
+
+**2) Train Pretrained model.**<br />
+> `StartNode(S) ->  Import New TinyYOLO node __OR__ Load Existing TinyYOLO node -> Configure Transfer Learning node -> Train & Test node ` -> Export NN node<br /> 
+![image](https://user-images.githubusercontent.com/95666299/156281955-51f62311-a073-4040-ad53-4166408b51c6.png)
+
+<br /><br />
+
+### - Network samples using DL4JRA duplicates network from [cdle-tranninglabs](https://github.com/CertifaiAI/cdle-traininglabs)<br /> 
 **Controls**<br /> 
 - drag and drop nodes from tool panel to canvas.
 - double click on dropped nodes to configure details.
 - click on any dropped nodes, and backspace to delete any drop nodes.
 - click on CONSTRUCT button to run the network built.
-![image](https://user-images.githubusercontent.com/95666299/154024976-ddf116ee-2070-42d1-b91d-b5ff16b710c4.png)
+- Export node can be added for [Neural Network](#--neural-network) and [ReTrain pretrained model for Object Detection](#--retrain-pretrained-model-for-object-detection) components.
+- below image shows where is CONSTRUCT button and Export node are located:
+![image](https://user-images.githubusercontent.com/95666299/156285524-92a4f07f-bfb6-4c3a-bdab-3d547437cd3c.png)
 
 
 **1). Segmentation**<br /> 
 
-Using all nodes shown below to duplicate the same network from [Segmentation sample](https://github.com/CertifaiAI/cdle-traininglabs/tree/main/dl4j-cv-labs/src/main/java/ai/certifai/solution/segmentation/car):<br /> 
-![image](https://user-images.githubusercontent.com/95666299/153975521-92d79a30-d650-4796-8204-ab8273f2089d.png)
-![image](https://user-images.githubusercontent.com/95666299/153975539-aca73bf5-c793-45e4-9769-526725eb4146.png)<br /> 
+Using all nodes in [Segmentation](#--segmentation) to duplicate the same network from [Segmentation sample](https://github.com/CertifaiAI/cdle-traininglabs/tree/main/dl4j-cv-labs/src/main/java/ai/certifai/solution/segmentation/car):<br /> 
 
-Networks duplicated:
+Networks duplicated using DL4JRA:
 ![image](https://user-images.githubusercontent.com/95666299/153975676-e79b1093-2fce-4fb7-afa5-bd4521b7a95a.png)<br /> 
 
-Detail information on each node that requires user's input:<br />
+Configuration on each node (double click to configure nodes on canvas) that requires user's input:<br /><br />
 Congfiure FineTune node -> ![image](https://user-images.githubusercontent.com/95666299/153976410-290fc8dc-aba2-4e96-bb43-ea2f41a9f9d3.png)<br />
 ![image](https://user-images.githubusercontent.com/95666299/153975779-94051326-7fc2-477e-9951-47a4f215f354.png)<br />
 
@@ -128,17 +163,14 @@ Train node ->
 <br />
 ![image](https://user-images.githubusercontent.com/95666299/153977456-1ac4004c-013a-44d1-8fb6-a86ed158805e.png)<br />
 
-`NOTE: nodes are has not been explained with screenshots are not requiring user's input`
+`NOTE: nodes are has not been explained with screenshots but were in the duplicated network scrennshot does not requiring user's input`
 
 
 ***
 
 
-##  Object Detection using Pretrained Model (Tiny Yolo or Yolo v2 from Zoo Model)
-![image](https://user-images.githubusercontent.com/95666299/153983941-4eedabd3-ca87-4d3d-8d66-d52d24a0a854.png)
-First user has to select either Tiny Yolo or Yolo v2 as model. Select any cam device.<br />
-Then select one of the three mode STREAMING or LOGGING. RECORDING can be started after streaming starts and user can download the recording through DOWNLOAD RECORDING button <br />
-Video before detection will be shown in middle block, after detection will be shown at the right block.
+##  Object Detection using Pretrained Model (Tiny YOLO)
+Watch a [DEMO](https://drive.google.com/drive/u/0/folders/1mHhQ_2q_M3P3ayI5w_fWfv-mXz1vtQUT) about Object Detection using original TinyYOLO in DL4JRA.
 
 
 ***
