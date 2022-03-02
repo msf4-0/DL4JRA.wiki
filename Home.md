@@ -44,7 +44,7 @@ Three components:<br />
 - [Neural Network](#--neural-network)<br />
 - [Segmentation](#--segmentation)<br />
 - [ReTrain pretrained model for Object Detection](#--retrain-pretrained-model-for-object-detection)<br />
-- [Controls, node details and constructing newtworks using DL4JRA](#--network-samples-using-dl4jra-duplicates-network-from-cdle-tranninglabs)<br />
+- [Controls and Demos](#--controls-and-demos)<br />
 
 <br />
 
@@ -115,7 +115,8 @@ Nodes for this component:<br />
 
 <br /><br />
 
-### - Network samples using DL4JRA duplicates network from [cdle-tranninglabs](https://github.com/CertifaiAI/cdle-traininglabs)<br /> 
+### - Controls and Demos
+
 **Controls**<br /> 
 - drag and drop nodes from tool panel to canvas.
 - double click on dropped nodes to configure details.
