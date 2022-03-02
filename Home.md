@@ -44,7 +44,7 @@ Three components:<br />
 - [Neural Network](#--neural-network)<br />
 - [Segmentation](#--segmentation)<br />
 - [ReTrain pretrained model for Object Detection](#--retrain-pretrained-model-for-object-detection)<br />
-- [Controls, node details and constructing newtworks using DL4JRA](#--network-samples-using-dl4jra-duplicates-network-from-cdle-tranninglabs)
+- [Controls, node details and constructing newtworks using DL4JRA](#--network-samples-using-dl4jra-duplicates-network-from-cdle-tranninglabs)<br />
 
 <br />
 
@@ -125,8 +125,11 @@ Nodes for this component:<br />
 - below image shows where is CONSTRUCT button and Export node are located:
 ![image](https://user-images.githubusercontent.com/95666299/156285524-92a4f07f-bfb6-4c3a-bdab-3d547437cd3c.png)
 
+**Demo Neural network classifier construction for object detection with videos**<br /> 
+How to contruct? link to [DEMO.](https://drive.google.com/file/d/1a0_c9MN0yBg0oeqbqmL_s_diExg0XmSi/view?usp=sharing)<br /> 
+How to use? link to [DEMO.](https://drive.google.com/file/d/1AIcnxx9oglnFjHwYhw5J8YzUq8vBbx78/view?usp=sharing)<br /> 
 
-**1). Segmentation**<br /> 
+**Demo Segmentation construction with screen shots**<br /> 
 
 Using all nodes in [Segmentation](#--segmentation) to duplicate the same network from [Segmentation sample](https://github.com/CertifaiAI/cdle-traininglabs/tree/main/dl4j-cv-labs/src/main/java/ai/certifai/solution/segmentation/car):<br /> 
 
@@ -170,7 +173,9 @@ Train node ->
 
 
 ##  Object Detection using Pretrained Model (Tiny YOLO)
-Watch a [DEMO](https://drive.google.com/drive/u/0/folders/1mHhQ_2q_M3P3ayI5w_fWfv-mXz1vtQUT) about Object Detection using original TinyYOLO in DL4JRA.
+Watch the first [DEMO](https://drive.google.com/file/d/13cNP4LdTMTxUCRvD4vAovGpvZcEGIc2W/view?usp=sharing) about Object Detection with original TinyYOLO.<br />
+The second [DEMO](https://drive.google.com/file/d/11i4D2Q8s8bbqDW95oN8_c-HvtbOO1lJN/view?usp=sharing) about Object Detection with ReTrained TinyYOLO in DL4JRA. <br />
+Here, [an ealier version of DEMO](https://drive.google.com/file/d/1VPqH6k6Tfm1CZUKhCaRd2RQPznwGOGYk/view?usp=sharing) about Object Detection with  original TinyYOLO, this video contained how LOGGING button works (has bug, causes error after stops STREAMING)
 
 
 ***
