@@ -158,6 +158,10 @@ SetOutput node ->
 Setup Iterator node ->
 ![image](https://user-images.githubusercontent.com/95666299/153977215-830818e6-460d-4bd1-b5f4-b712761572b1.png)
 <br />
+Note, please change the path to <your home directory>.deeplearning4j\data\data-science-bowl-2018\data-science-bowl-2018\data-science-bowl-2018-2\train\inputs
+
+Where <your home directory> is the path to your home directory.
+<br />
 ![image](https://user-images.githubusercontent.com/95666299/153977140-731d84ae-6734-4d9e-978f-cd8d6217a4f6.png)
 ![image](https://user-images.githubusercontent.com/95666299/153977191-a64760ac-c1e8-4609-889d-1dbb2169e9ce.png)
 <br />
