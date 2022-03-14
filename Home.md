@@ -9,7 +9,7 @@
 - [Construct Neural Network & Segmentation & ReTrain Pretrain model for object detection ](#constructing-neural-network--segmentation)
 - [Object Detection using Pretrained Model (Tiny YOLO)](#object-detection-using-pretrained-model-tiny-yolo)
 - [Object Classification Deployment](#object-classification-deployment)
-- [MQTT Signalling and Output](#mqtt-signalling-and-output)
+- [MQTT Signaling and Output](#mqtt-signalling-and-output)
 
 
 ## **CPU/GPU Backend Switching**
@@ -68,7 +68,7 @@ If data comes in all in one folder without being splitted into train and validat
 > `start node auto split->  load DS noded  -> data iterator node`<br />
 ![image](https://user-images.githubusercontent.com/95666299/153830987-66dc0952-f916-47b1-8273-ae3a92910729.png)
 
-**2) Contrust the Neural network for evaluation (train and validate).**<br />
+**2) Construct the Neural network for evaluation (train and validate).**<br />
 DL4JRA also supports two types of network configuration, Multilayer Configuration or ComputationGraph Configuration. Both are used for construction and does similar works just required input parameters are a little different. <br /><br />
 _a). Multilayer Configuration Network_ <br />
 > `MultiLayer(S) ->  MultiLayer Config -> ... layer nodes ... -> OutputLayer node -> I.Type node -> Multilayer Construct node -> Train -> Validate -> Export node `<br /> 
@@ -78,7 +78,7 @@ NOTE: Nodes name after droping to the canvas shows different name as before when
 _b). ComputationGraph Configuration Network_ <br />
 > `ComputationGraph (S) ->  ComputationGraph Config -> Add Input node -> Set Output node -> ... layer nodes ... -> Rnn OutputLayer node -> ComputationGraph Construct node -> Train -> Validate `<br />
 ![image](https://user-images.githubusercontent.com/95666299/154034629-cb233b21-d3e4-478e-ad82-b9bcfb7e39d1.png)
-NOTE: Nodes name after droping to the canvas shows different name as before when it was on tool bar.<br /> 
+NOTE: Nodes name after being placed on the canvas show different names compared to when they are on the toolbar.<br /> 
 
 <br /><br />
 
@@ -127,7 +127,7 @@ Nodes for this component:<br />
 ![image](https://user-images.githubusercontent.com/95666299/156285524-92a4f07f-bfb6-4c3a-bdab-3d547437cd3c.png)
 
 **Demo Neural network classifier construction for object detection with videos**<br /> 
-How to contruct? link to [DEMO.](https://drive.google.com/file/d/1a0_c9MN0yBg0oeqbqmL_s_diExg0XmSi/view?usp=sharing)<br /> 
+How to construct? link to [DEMO.](https://drive.google.com/file/d/1a0_c9MN0yBg0oeqbqmL_s_diExg0XmSi/view?usp=sharing)<br /> 
 How to use? link to [DEMO.](https://drive.google.com/file/d/1AIcnxx9oglnFjHwYhw5J8YzUq8vBbx78/view?usp=sharing)<br /> 
 
 **Demo Segmentation construction with screen shots**<br /> 
@@ -138,10 +138,10 @@ Networks duplicated using DL4JRA:
 ![image](https://user-images.githubusercontent.com/95666299/153975676-e79b1093-2fce-4fb7-afa5-bd4521b7a95a.png)<br /> 
 
 Configuration on each node (double click to configure nodes on canvas) that requires user's input:<br /><br />
-Congfiure FineTune node -> ![image](https://user-images.githubusercontent.com/95666299/153976410-290fc8dc-aba2-4e96-bb43-ea2f41a9f9d3.png)<br />
+Configure FineTune node -> ![image](https://user-images.githubusercontent.com/95666299/153976410-290fc8dc-aba2-4e96-bb43-ea2f41a9f9d3.png)<br />
 ![image](https://user-images.githubusercontent.com/95666299/153975779-94051326-7fc2-477e-9951-47a4f215f354.png)<br />
 
-Congfiure Transfer Learning node ->![image](https://user-images.githubusercontent.com/95666299/153976640-88f9abce-134d-45d6-a518-2aabd79109ed.png)<br />
+Configure Transfer Learning node ->![image](https://user-images.githubusercontent.com/95666299/153976640-88f9abce-134d-45d6-a518-2aabd79109ed.png)<br />
 ![image](https://user-images.githubusercontent.com/95666299/153976209-9377cfaa-2d7f-4bdc-b336-9de5886d621e.png)
 ![image](https://user-images.githubusercontent.com/95666299/153976252-1b6ca51e-dc0c-49b3-9683-324e71180aa9.png)<br />
 
@@ -176,7 +176,7 @@ Train node ->
 ##  Object Detection using Pretrained Model (Tiny YOLO)
 Watch the first [DEMO](https://drive.google.com/file/d/13cNP4LdTMTxUCRvD4vAovGpvZcEGIc2W/view?usp=sharing) about Object Detection with original TinyYOLO.<br />
 The second [DEMO](https://drive.google.com/file/d/11i4D2Q8s8bbqDW95oN8_c-HvtbOO1lJN/view?usp=sharing) about Object Detection with ReTrained TinyYOLO in DL4JRA. <br />
-Here, [an ealier version of DEMO](https://drive.google.com/file/d/1VPqH6k6Tfm1CZUKhCaRd2RQPznwGOGYk/view?usp=sharing) about Object Detection with  original TinyYOLO, this video contained how LOGGING button works (has bug, causes error after stops STREAMING)
+Here, [an earlier DEMO](https://drive.google.com/file/d/1VPqH6k6Tfm1CZUKhCaRd2RQPznwGOGYk/view?usp=sharing) about Object Detection with  original TinyYOLO, this video contained how LOGGING button works.
 
 
 ***
@@ -196,5 +196,5 @@ Watch a [DEMO](https://drive.google.com/file/d/1RsEc3KXIONwwNwuCv_lyxfs1fPiTvP5P
 
 ***
 
-## **MQTT Signalling and Output**
+## **MQTT Signaling and Output**
 Watch a [DEMO](https://drive.google.com/file/d/1q5W4WJ1chJealcWQ1v3FkqZ0568MXw9V/view?usp=sharing) about MQTT Signalling in DL4JRA.
