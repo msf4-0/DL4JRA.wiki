@@ -162,13 +162,41 @@ SetOutput node ->
 Setup Iterator node ->
 ![image](https://user-images.githubusercontent.com/95666299/153977215-830818e6-460d-4bd1-b5f4-b712761572b1.png)
 <br />
-Note, please change the path to <your home directory>.deeplearning4j\data\data-science-bowl-2018\data-science-bowl-2018\data-science-bowl-2018-2\train\inputs
+Note:
+1. please change the path to <your home directory>.deeplearning4j\data\data-science-bowl-2018\data-science-bowl-2018\data-science-bowl-2018-2\train\inputs 
+<br /> 
+Where [your home directory] is the path to your home directory.
+<br />
+<br />
 
-Where <your home directory> is the path to your home directory.
+2. if you would like to use your own images, please set up the folders as follows: <br />
+
+***
+```bash
+└── [parent-folder]
+    ├── inputs
+    └── [mask-folder-name]
+```
+***
 <br />
-![image](https://user-images.githubusercontent.com/95666299/153977140-731d84ae-6734-4d9e-978f-cd8d6217a4f6.png)
-![image](https://user-images.githubusercontent.com/95666299/153977191-a64760ac-c1e8-4609-889d-1dbb2169e9ce.png)
+Where [parent-folder] and [mask-folder-name] are user determined folder names. Place the masks in [mask-folder-name] and input the name in the node configurations below.
 <br />
+<br />
+
+3. Mask name should follow the following naming convention [name-of-original-image]_mask.png
+
+<br />
+
+Other than that please set the rest of the settings as indicated in the following images
+<br />
+<br />
+<br />
+  
+![image](https://user-images.githubusercontent.com/72961684/158554203-0129d902-fee9-48dd-89b9-6b63cf8cfef5.png)
+
+<br />
+<br />
+
 
 Train node ->
 ![image](https://user-images.githubusercontent.com/95666299/153977496-55df9a43-980b-47c3-945d-4f13a015c929.png)
