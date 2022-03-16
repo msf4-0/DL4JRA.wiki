@@ -59,12 +59,16 @@ Nodes for this component:<br />
 
 **1) Work with data [load and preprocess(optional)].** <br />
 DL4JRA supports two types of data, either image data or CSV data. <br />
-Sometime train and validation folders are seperate then construct sequence as below:<br />
+If the train and validation folders are separate then construct sequence as below: <br />
 > `train start node ->  load DS noded -> image pre process nodes (if needed) -> data iterator node`<br />
 > `test start node ->  load DS noded -> image pre process nodes (if needed) -> data iterator node`<br />
 ![image](https://user-images.githubusercontent.com/95666299/153831360-4c6f5173-1162-4e73-83d7-f6b12b9a262d.png)
 
-If data comes in all in one folder without being splitted into train and validation. Then construct sequence as below:<br />
+If data comes in all in one folder without having being split into train and validation, construct sequence as below. <br /> <br />
+Do ensure that:
+1. the number of images in each folder are roughly similar. Having some folders with very few images will cause images in other folders to be deleted, and may lead to a mismatch of the number of labels between the test and train dataset if there are insufficient images to evenly split between them
+2. that there sufficient images so that the images can be split into test and train, yet also be of sufficient numbers so that meaningful characteristics can be extracted from them <br />
+
 > `start node auto split->  load DS noded  -> data iterator node`<br />
 ![image](https://user-images.githubusercontent.com/95666299/153830987-66dc0952-f916-47b1-8273-ae3a92910729.png)
 
