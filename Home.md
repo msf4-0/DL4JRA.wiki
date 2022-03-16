@@ -77,7 +77,7 @@ DL4JRA also supports two types of network configuration, Multilayer Configuratio
 _a). Multilayer Configuration Network_ <br />
 > `MultiLayer(S) ->  MultiLayer Config -> ... layer nodes ... -> OutputLayer node -> I.Type node -> Multilayer Construct node -> Train -> Validate -> Export node `<br /> 
 ![image](https://user-images.githubusercontent.com/95666299/153836735-fdcda6c2-083e-4173-8faa-7df8a840c505.png)<br /> 
-NOTE: Nodes name after droping to the canvas shows different name as before when it was on tool bar.<br /> 
+NOTE: Nodes name after being dropped to the canvas shows different name as before when it was on tool bar.<br /> 
 
 _b). ComputationGraph Configuration Network_ <br />
 > `ComputationGraph (S) ->  ComputationGraph Config -> Add Input node -> Set Output node -> ... layer nodes ... -> Rnn OutputLayer node -> ComputationGraph Construct node -> Train -> Validate `<br />
@@ -107,7 +107,7 @@ Nodes for this component:<br />
 ![image](https://user-images.githubusercontent.com/95666299/156284800-19e7af72-1fc4-4862-9588-f5a357bf7b2c.png)
 ![image](https://user-images.githubusercontent.com/95666299/156284813-2c299ce5-fcc2-4b06-b7c2-39e8cc0036e2.png)<br />
 **How it works? It consist of two parts also:**<br />
-`Obeject Detection Dataset -> Train Pretrained model `<br />
+`Object Detection Dataset -> Train Pretrained model `<br />
 
 **1) Obeject Detection Dataset.** <br />
 > `Dataset ODetection(S) ->  Load Dataset ODetection node -> Dataset Iterator Odetection node <br />`
@@ -175,7 +175,7 @@ Train node ->
 <br />
 ![image](https://user-images.githubusercontent.com/95666299/153977456-1ac4004c-013a-44d1-8fb6-a86ed158805e.png)<br />
 
-`NOTE: nodes are has not been explained with screenshots but were in the duplicated network scrennshot does not requiring user's input`
+`NOTE: nodes are has not been explained with screenshots but were in the duplicated network screenshot does not requiring user's input`
 
 
 ***
@@ -183,7 +183,7 @@ Train node ->
 
 ##  Object Detection using Pretrained Model (Tiny YOLO)
 Watch the first [DEMO](https://drive.google.com/file/d/13cNP4LdTMTxUCRvD4vAovGpvZcEGIc2W/view?usp=sharing) about Object Detection with original TinyYOLO.<br />
-The second [DEMO](https://drive.google.com/file/d/11i4D2Q8s8bbqDW95oN8_c-HvtbOO1lJN/view?usp=sharing) about Object Detection with ReTrained TinyYOLO in DL4JRA. <br />
+The second [DEMO](https://drive.google.com/file/d/11i4D2Q8s8bbqDW95oN8_c-HvtbOO1lJN/view?usp=sharing) about Object Detection with Retrained TinyYOLO in DL4JRA. <br />
 Here, [an earlier DEMO](https://drive.google.com/file/d/1VPqH6k6Tfm1CZUKhCaRd2RQPznwGOGYk/view?usp=sharing) about Object Detection with  original TinyYOLO, this video contained how LOGGING button works.
 
 
@@ -205,4 +205,4 @@ Watch a [DEMO](https://drive.google.com/file/d/1RsEc3KXIONwwNwuCv_lyxfs1fPiTvP5P
 ***
 
 ## **MQTT Signaling and Output**
-Watch a [DEMO](https://drive.google.com/file/d/1q5W4WJ1chJealcWQ1v3FkqZ0568MXw9V/view?usp=sharing) about MQTT Signalling in DL4JRA.
+Watch a [DEMO](https://drive.google.com/file/d/1q5W4WJ1chJealcWQ1v3FkqZ0568MXw9V/view?usp=sharing) about MQTT Signaling in DL4JRA.
