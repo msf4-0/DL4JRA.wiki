@@ -109,7 +109,7 @@ Nodes for this component:<br />
 **How it works? It consist of two parts also:**<br />
 `Object Detection Dataset -> Train Pretrained model `<br />
 
-**1) Obeject Detection Dataset.** <br />
+**1) Object Detection Dataset.** <br />
 > `Dataset ODetection(S) ->  Load Dataset ODetection node -> Dataset Iterator Odetection node <br />`
 ![image](https://user-images.githubusercontent.com/95666299/156282549-3b7fadff-5bb2-4982-a4b0-9d36413f613e.png)<br />
 
