@@ -35,7 +35,6 @@ CUDA and cuDNN can be downloaded from [here](https://developer.nvidia.com/cuda-1
 Dependencies are needed to be included into Maven project if we wish to use GPU for training. Follow the links below for instructions in details.
    - [ND4J backends for GPUs](https://deeplearning4j.konduit.ai/multi-project/explanation/configuration/backends#nd-4-j-backends-for-gpus-and-cpus)
    - [Using Deeplearning4J with cuDNN](https://deeplearning4j.konduit.ai/multi-project/explanation/configuration/backends/cudnn#using-cudnn-via-deeplearning-4-j)
-Usage
 <br><br>
 
 ***
