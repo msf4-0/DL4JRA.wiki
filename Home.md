@@ -17,12 +17,24 @@ For enabling different backends at runtime, users can set the priority with the 
 <!-- omit in toc -->
 ### **Windows (cmd)**
 ```
-> SETX BACKEND_PRIORITY_CPU (NUMBER)
-> SETX BACKEND_PRIORITY_GPU (NUMBER)
+> SETX BACKEND_PRIORITY_CPU [NUMBER]
+> SETX BACKEND_PRIORITY_GPU [NUMBER]
 ```
 To check which backend is used, the simplest approach is to look the at the "Backend section" located in "NN & Segmentation & Retrain Pretrained Model", "Object Detection" and "Object Classification" page.
 ![image](https://user-images.githubusercontent.com/95666299/156283023-975244b3-1add-440b-9241-b9ca6c2d75f0.png)
 
+**GPU setup (Optional)**
+Follow the instructions below if you plan to use GPU setup.
+
+Install CUDA and cuDNN Requirements:
+* CUDA 10.2
+* cuDNN 7.6.5
+CUDA and cuDNN can be downloaded from [here](https://developer.nvidia.com/cuda-10.2.0-download-archive) and [here](https://developer.nvidia.com/rdp/cudnn-archive). Step by step installation guides can be found [here](https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html).
+
+Dependencies are needed to be included into Maven project if we wish to use GPU for training. Follow the links below for instructions in details.
+ND4J backends for GPUs
+Using Deeplearning4J with cuDNN
+Usage
 <br><br>
 
 ***
@@ -60,17 +72,35 @@ Nodes for this component:<br />
 **1) Work with data [load and preprocess(optional)].** <br />
 DL4JRA supports two types of data, either image data or CSV data. <br />
 If the train and validation folders are separate then construct sequence as below: <br />
-> `train start node ->  load DS noded -> image pre process nodes (if needed) -> data iterator node`<br />
-> `test start node ->  load DS noded -> image pre process nodes (if needed) -> data iterator node`<br />
+> `train start node -> image pre process nodes (if needed) -> load DS noded -> data iterator node`<br />
+> `test start node -> image pre process nodes (if needed) -> load DS noded -> data iterator node`<br />
 ![image](https://user-images.githubusercontent.com/95666299/153831360-4c6f5173-1162-4e73-83d7-f6b12b9a262d.png)
+![image](https://user-images.githubusercontent.com/78520309/160369171-17da476b-d271-4d68-bd94-d5fd732ba100.png)
+
 
 If data comes in all in one folder without having being split into train and validation, construct sequence as below. <br /> <br />
 Do ensure that:
 1. the number of images in each folder are roughly similar. Having some folders with very few images will cause images in other folders to be deleted, and may lead to a mismatch of the number of labels between the test and train dataset if there are insufficient images to evenly split between them
 2. that there sufficient images so that the images can be split into test and train, yet also be of sufficient numbers so that meaningful characteristics can be extracted from them <br />
 
-> `start node auto split->  load DS noded  -> data iterator node`<br />
+> `start node auto split-> image pre process nodes (if needed) -> load DS noded  -> data iterator node`<br />
 ![image](https://user-images.githubusercontent.com/95666299/153830987-66dc0952-f916-47b1-8273-ae3a92910729.png)
+
+**Load Dataset node (for DATASETS for NN)**
+*Image inputs
+In PATH, enter full file address of the parent file that contains files of images, with the label as the name of folder.
+![image](https://user-images.githubusercontent.com/78520309/160370065-1e05a9bf-f95b-44d2-bd1e-f0c235000508.png)
+![image](https://user-images.githubusercontent.com/78520309/160370167-351f0775-4662-49d3-a498-26ad6d79145e.png)
+
+*CSV inputs
+In PATH, enter full file address of the parent file that contains features CSV file and labels CSV file.
+![image](https://user-images.githubusercontent.com/78520309/160370723-a0b138d7-5b77-4a73-91a6-83aee005bb70.png)
+![image](https://user-images.githubusercontent.com/78520309/160370845-300fb399-5f24-4863-82f5-487350b9307a.png)
+
+NUMCLASSLABELS refer to the number of labels for the dataset. Value of labels must be in numeric.
+NUMSKIPLINES refer to the row in the CSV that you wish to skip, for example data header cannot be process during training. You can leave it 0 if there is no row of CSV that wish to skip.
+![image](https://user-images.githubusercontent.com/78520309/160371199-d23bd5f1-9105-4869-bc1c-aa8a92aa5e39.png)
+
 
 **2) Construct the Neural network for evaluation (train and validate).**<br />
 DL4JRA also supports two types of network configuration, Multilayer Configuration or ComputationGraph Configuration. Both are used for construction and does similar works just required input parameters are a little different. <br /><br />
