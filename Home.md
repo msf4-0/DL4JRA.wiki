@@ -24,16 +24,17 @@ To check which backend is used, the simplest approach is to look the at the "Bac
 ![image](https://user-images.githubusercontent.com/95666299/156283023-975244b3-1add-440b-9241-b9ca6c2d75f0.png)
 
 **GPU setup (Optional)**
+
 Follow the instructions below if you plan to use GPU setup.
 
 Install CUDA and cuDNN Requirements:
 * CUDA 10.2
 * cuDNN 7.6.5
-CUDA and cuDNN can be downloaded from [here](https://developer.nvidia.com/cuda-10.2.0-download-archive) and [here](https://developer.nvidia.com/rdp/cudnn-archive). Step by step installation guides can be found [here](https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html).
 
+CUDA and cuDNN can be downloaded from [here](https://developer.nvidia.com/cuda-10.2.0-download-archive) and [here](https://developer.nvidia.com/rdp/cudnn-archive). Step by step installation guides can be found [here](https://docs.nvidia.com/deeplearning/sdk/cudnn-install/index.html). <br />
 Dependencies are needed to be included into Maven project if we wish to use GPU for training. Follow the links below for instructions in details.
-ND4J backends for GPUs
-Using Deeplearning4J with cuDNN
+   - [ND4J backends for GPUs](https://deeplearning4j.konduit.ai/multi-project/explanation/configuration/backends#nd-4-j-backends-for-gpus-and-cpus)
+   - [Using Deeplearning4J with cuDNN](https://deeplearning4j.konduit.ai/multi-project/explanation/configuration/backends/cudnn#using-cudnn-via-deeplearning-4-j)
 Usage
 <br><br>
 
@@ -87,19 +88,14 @@ Do ensure that:
 ![image](https://user-images.githubusercontent.com/95666299/153830987-66dc0952-f916-47b1-8273-ae3a92910729.png)
 
 **Load Dataset node (for DATASETS for NN)**
-*Image inputs
-In PATH, enter full file address of the parent file that contains files of images, with the label as the name of folder.
-![image](https://user-images.githubusercontent.com/78520309/160370065-1e05a9bf-f95b-44d2-bd1e-f0c235000508.png)
-![image](https://user-images.githubusercontent.com/78520309/160370167-351f0775-4662-49d3-a498-26ad6d79145e.png)
+* Image inputs <br />
+In **PATH**, enter full file address of the parent file that contains files of images, with the label as the name of folder.
 
-*CSV inputs
-In PATH, enter full file address of the parent file that contains features CSV file and labels CSV file.
-![image](https://user-images.githubusercontent.com/78520309/160370723-a0b138d7-5b77-4a73-91a6-83aee005bb70.png)
-![image](https://user-images.githubusercontent.com/78520309/160370845-300fb399-5f24-4863-82f5-487350b9307a.png)
-
-NUMCLASSLABELS refer to the number of labels for the dataset. Value of labels must be in numeric.
-NUMSKIPLINES refer to the row in the CSV that you wish to skip, for example data header cannot be process during training. You can leave it 0 if there is no row of CSV that wish to skip.
-![image](https://user-images.githubusercontent.com/78520309/160371199-d23bd5f1-9105-4869-bc1c-aa8a92aa5e39.png)
+* CSV inputs <br />
+In **PATH**, enter full file address of the parent file that contains features CSV file and labels CSV file.<br />
+**NUMCLASSLABELS** refer to the number of labels for the dataset. Value of labels must be in numeric.<br />
+**NUMSKIPLINES** refer to the row in the CSV that you wish to skip, for example data header cannot be process during training. You can leave it 0 if there is no row of CSV that wish to skip. <br />
+> ![image](https://user-images.githubusercontent.com/78520309/160371199-d23bd5f1-9105-4869-bc1c-aa8a92aa5e39.png)
 
 
 **2) Construct the Neural network for evaluation (train and validate).**<br />
