@@ -75,7 +75,6 @@ If the train and validation folders are separate then construct sequence as belo
 > `train start node -> image pre process nodes (if needed) -> load DS noded -> data iterator node`<br />
 > `test start node -> image pre process nodes (if needed) -> load DS noded -> data iterator node`<br />
 ![image](https://user-images.githubusercontent.com/95666299/153831360-4c6f5173-1162-4e73-83d7-f6b12b9a262d.png)
-![image](https://user-images.githubusercontent.com/78520309/160369171-17da476b-d271-4d68-bd94-d5fd732ba100.png)
 
 
 If data comes in all in one folder without having being split into train and validation, construct sequence as below. <br /> <br />
@@ -84,14 +83,20 @@ Do ensure that:
 2. that there sufficient images so that the images can be split into test and train, yet also be of sufficient numbers so that meaningful characteristics can be extracted from them <br />
 
 > `start node auto split-> image pre process nodes (if needed) -> load DS noded  -> data iterator node`<br />
-![image](https://user-images.githubusercontent.com/95666299/153830987-66dc0952-f916-47b1-8273-ae3a92910729.png)
+![image](https://user-images.githubusercontent.com/95666299/153830987-66dc0952-f916-47b1-8273-ae3a92910729.png)<br />
+![image](https://user-images.githubusercontent.com/78520309/160369171-17da476b-d271-4d68-bd94-d5fd732ba100.png)<br />
 
 **Load Dataset node (for DATASETS for NN)**
 * Image inputs <br />
-In **PATH**, enter full file address of the parent file that contains files of images, with the label as the name of folder.
+In **PATH**, enter full file address of the parent file that contains files of images, with the label as the name of folder.<br />
+Example: <br />
+> ![image](https://user-images.githubusercontent.com/78520309/160576800-892f3654-b651-4e52-a849-dd2a31bee9cf.png) <br />
+> ![image](https://user-images.githubusercontent.com/78520309/160576974-008936c7-ca11-408f-9a6c-7b987b4089ef.png) <br />
 
 * CSV inputs <br />
 In **PATH**, enter full file address of the parent file that contains features CSV file and labels CSV file.<br />
+> ![image](https://user-images.githubusercontent.com/78520309/160577215-f50ab86f-10e3-41fb-9857-114b240f54c1.png) <br />
+
 **NUMCLASSLABELS** refer to the number of labels for the dataset. Value of labels must be in numeric.<br />
 **NUMSKIPLINES** refer to the row in the CSV that you wish to skip, for example data header cannot be process during training. You can leave it 0 if there is no row of CSV that wish to skip. <br />
 > ![image](https://user-images.githubusercontent.com/78520309/160371199-d23bd5f1-9105-4869-bc1c-aa8a92aa5e39.png)
@@ -188,13 +193,15 @@ Setup Iterator node ->
 ![image](https://user-images.githubusercontent.com/95666299/153977215-830818e6-460d-4bd1-b5f4-b712761572b1.png)
 <br />
 Note:
-1. please change the path to <your home directory>.deeplearning4j\data\data-science-bowl-2018\data-science-bowl-2018\data-science-bowl-2018-2\train\inputs 
+1. If you have a sample data from .deeplearning4j, please change the path to the parent file of your dataset.<br /> 
+For example: 
+> [your home directory].deeplearning4j\data\data-science-bowl-2018\data-science-bowl-2018\data-science-bowl-2018-2\train\inputs 
 <br /> 
 Where [your home directory] is the path to your home directory.
 <br />
 <br />
 
-2. if you would like to use your own images, please set up the folders as follows: <br />
+2. if you would like to use your own images, please set up your dataset in folders as follows: <br />
 
 ***
 ```bash
@@ -204,7 +211,7 @@ Where [your home directory] is the path to your home directory.
 ```
 ***
 <br />
-Where [parent-folder] and [mask-folder-name] are user determined folder names. Place the masks in [mask-folder-name] and input the name in the node configurations below.
+Where [parent-folder] and [mask-folder-name] are user determined folder names. Place the masks in [mask-folder-name] and input the folder name in the node configurations "maskFolderName" like below.
 <br />
 <br />
 
@@ -212,7 +219,7 @@ Where [parent-folder] and [mask-folder-name] are user determined folder names. P
 
 <br />
 
-Other than that please set the rest of the settings as indicated in the following images
+Other than that please set the rest of the settings as indicated in the following images. 
 <br />
 <br />
 <br />
