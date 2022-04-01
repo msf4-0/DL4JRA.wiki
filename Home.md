@@ -265,4 +265,26 @@ Watch a [DEMO](https://drive.google.com/file/d/1RsEc3KXIONwwNwuCv_lyxfs1fPiTvP5P
 ***
 
 ## **MQTT Signaling and Output**
+
+**What is MQTT?** <br />
+MQTT is a simple messaging protocol, designed for constrained devices with low bandwidth. So, it's the perfect solution to exchange data between multiple IoT devices. <br />
+Current protocol used: [EMQX](https://www.emqx.io/)
+
+For files generation (Dataset Generated Screenshots and Logging file): <br />
+1. Make a 2nd tab, one with Generate Dataset menu, one with MQTT Signalling.
+2. Click on "Add Configuration" button, a yellow menu box will come out.
+> ![image](https://user-images.githubusercontent.com/78520309/161182975-1dbd75a8-1021-4418-87c2-f7bf34732abb.png)
+3. Click connect. *Disclaimer: EMQX protocol is an open-source/public protocol. Be wary with what you are sharing if you are opening the webcam. 
+4. Copy the Signal path and navigate to the MQTT tab. Paste the path to the destination box.
+5. Click signal and you will see that the Dataset Generation have screenshot the image and saved in the set address for the generated dataset.
+6. Same concept applies to generating logging file in object detection and object classification.
+
+Using DL4JRA to show output in another IoT device: <br />
+The broker address can be placed into EMQX with the destination name.
+1. Navigate to Object Detection menu.
+2. Configure everything that are needed first, (model, train/test dataset path, etc.)
+3. Scroll down until you see Output. Click "Add Configuration".
+4. Click "Start" for streaming and click "connect" on Output Configuration.
+5. An output stream will show up at the IoT device that have been set up with the protocol broker path.
+
 Watch a [DEMO](https://drive.google.com/file/d/1q5W4WJ1chJealcWQ1v3FkqZ0568MXw9V/view?usp=sharing) about MQTT Signaling in DL4JRA.
