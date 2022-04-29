@@ -62,8 +62,69 @@ Three components:<br />
 
 ### - Neural Network
 Nodes for this component:<br />
-![image](https://user-images.githubusercontent.com/95666299/156284916-bff12d6b-c76d-4a9f-b337-c0454cd0c64d.png)
-![image](https://user-images.githubusercontent.com/95666299/156284922-68e9a59f-8c67-4198-87fa-df60b88d1bc0.png)
+![image](https://user-images.githubusercontent.com/95666299/156284916-bff12d6b-c76d-4a9f-b337-c0454cd0c64d.png) <br />
+- **StartNode Auto-Split, Training StartNode Image, Validating Startnode Image**: <br />
+This is to start the process to iterate your image dataset. If you have Training and Validating dataset, use Training Startnode for Training dataset and Validating startnode for Validating Dataset. If you have one whole folder of your dataset, you can use the Auto-Split startnode to make DL4JRA to auto-split your model to 80:20; 80% for Training and 20% for Validating.
+- **Load DS**:
+Stands for Load Dataset, you can specify the path of your dataset with the node, set the dimension, number of labels in your dataset and batchsize. *If you encounter a memory related error, you can lower down the number of batchsize.
+- **Image preprocess nodes (Flip, Rotate, Resize)**:<br />
+The purpose of Image preprocess nodes is to give variation of dataset for your image classification model. 
+<br /> * **'Flip'** node will flip your images, according to the axis you set. There's flipping through both X & Y axis or X or Y axis.
+![image](https://user-images.githubusercontent.com/78520309/165877624-fb1dc73d-074f-4254-8681-7a4547228cc6.png)
+<br /> * **'Rotate'** node will rotate your images, according to the angle you have set.
+![image](https://user-images.githubusercontent.com/78520309/165877873-fc8dedd5-a66a-4a39-802b-c3fdb3832eed.png)
+<br /> * **'Resize'** node will resize your images, according to the dimension you set in the configuration.
+![image](https://user-images.githubusercontent.com/78520309/165878269-30a16c7e-bf40-43ee-b4ac-717fbf7792b1.png)<br />
+- **Training Startnode CSV and Validation Startnode CSV**: <br />
+Similar to image inputs training and validating startnode, use this nodes to command DL4JRA to start the data iterator for CSV inputs.
+- **Load TimeSeries CSV**:<br />
+This node is to specify the path of your datasets for your time-series CSV files. Specify the number of labels you have in the CSV and numskiplines is to specify the row number of where you want the neural network to skip. This can be used in situations where you have a header because the header is not related to the data for the machine learning. *Ensure that your data in CSV are all in numerical values.<br />
+![image](https://user-images.githubusercontent.com/78520309/165882415-28aab06d-e786-40a6-9f57-fda8080fdbf0.png)
+
+- **Load Numerical CSV**:
+This node is to specify the path of your dataset for your general CSV. Specify the number of labels you have in the CSV and numskiplines is to specify the row number of where you want the neural network to skip. This can be used in situations where you have a header because the header is not related to the data for the machine learning. In fractiontrain, you can specify the ratio for training and the rest will be used for validating. Example: 0.8 means 80% used for training and the rest 20% is used for validating. *Ensure that your data in CSV are all in numerical values.<br />
+![image](https://user-images.githubusercontent.com/78520309/165881957-05e37dac-ae61-438d-a15f-ad1fe2a393c4.png)<br />
+
+![image](https://user-images.githubusercontent.com/95666299/156284922-68e9a59f-8c67-4198-87fa-df60b88d1bc0.png)<br />
+- **Multilayer (S)**
+This is the start node for Multilayer network. Use this to specify that this process is a multilayer process.
+- **Multilayer Config**
+To configure the multilayer network.
+![image](https://user-images.githubusercontent.com/78520309/165882911-a7fd82fc-7d74-422c-992f-74056f125bcc.png)<br />
+**Seed**: Seed in machine learning means the initialization state of a pseudo-random number generator. If you use the same seed in another machine/computer, you will get exactly the same pattern of numbers.<br />
+**Learning rate**: To specify the learning rate for the model. 0.001 is default.<br />
+Optimization Algorithm: An optimization algorithm is a procedure which is executed iteratively by comparing various solutions till an optimum or a satisfactory solution is found. Stochastic Gradient Descent(SGD) is default.<br />
+**Convolution Mode**: Sets the convolution mode for convolutional layers, which impacts padding and output sizes. Truncate is default. <br />
+**Activation Function**: Activation function in a neural network defines how the weighted sum of the input is transformed into an output from a node or nodes in a layer of the network. RELU (Rectified Linear Unit) is default.<br />
+**Weight Init(Initialization)**: Weight initialization is a procedure to set the weights of a neural network to small random values that define the starting point for the optimization (learning or training) of the neural network model. Xavier is default. <br />
+**Gradient Normalization**: Normalization is a data pre-processing tool used to bring the numerical data to a common scale without distorting its shape. <br />
+
+- **Convolutional Layer** :
+<br />![image](https://user-images.githubusercontent.com/78520309/165908598-66b24d26-294f-467b-abb3-455cb6ec4d91.png)<br />
+**KernelX and KernelY**: Kernel is a filter that is used to extract the features from the images. You can read [this article](https://medium.com/codex/kernels-filters-in-convolutional-neural-network-cnn-lets-talk-about-them-ee4e94f3319) to understand further about Kernels. 2 is default.<br />
+**StrideX and StrideY** : Stride is a parameter of the neural network's filter that modifies the amount of movement over the image or video. 1 is default. <br />![Visualization of how stride in CNN works.](https://qph.fs.quoracdn.net/main-qimg-84e2348d6dc2712ff2bb17262486232b) <br />
+**PaddingX and PaddingY** : Padding refers to the amount of pixels added to an image when it is being processed by the kernel of a CNN. Padding is added to the outer frame of image in order to allow more space for the filter to cover. Adding padding to an image allows CNN to give a more accurate analysis of the image. 0 is default. <br />
+**Nout** : NOut or Node out. Nodes are like neurons in our brains. Node is a computational unit that has one or more weighted input connections, a transfer function that combines the inputs in some way, and an output connection. Read [this article](https://machinelearningmastery.com/how-to-configure-the-number-of-layers-and-nodes-in-a-neural-network/) to understand further about NOut. 10 is default. <br />
+**Dropout** : Dropout are the regularization technique that is used to prevent overfitting in the model. Dropouts usually not advised to use after the convolution layers and usually used after dense layers of network. 0 is default. <br />
+**BiasInit** : For ReLU non-linearities, some people like to use small constant value such as 0.01 for all biases because this ensures that all ReLU units fire in the beginning and therefore obtain and propagate some gradient. However, it is not clear if this provides a consistent improvement (in fact some results seem to indicate that this performs worse) and it is more common to simply use 0 bias initialization. [Quoted from CS231n](https://cs231n.github.io/neural-networks-2/)<br />
+
+- **Subsampling Layer**: Sub-sampling is a method to downsample feature maps as we move along the network. <br />
+
+- **Dense**: Dense layer is a layer that fully connected with its preceding layer which means the nodes of the layer are connected to every node of its preceding layer. This is the most commonly used layer. <br />
+
+- **Output**: Output layer, the final layer for the convolutional neural network mode. <br />
+![image](https://user-images.githubusercontent.com/78520309/165909035-2ea9c130-edfc-43a9-b6d0-4223cbb353cb.png)<br/>
+**Activation Function**: Activation for this layer should be 'Softmax'. <br />
+**NOut**: NOut for this layer should **be the same number as number of labels of your dataset**.<br />
+- **Local Response Normalization Layer**: Local Response Normalization Layer implements the lateral inhibition which is to subdue its neighbouring nodes to normalized the excited nodes. Read this article to [learn more](https://prateekvjoshi.com/2016/04/05/what-is-local-response-normalization-in-convolutional-neural-networks/). <br />
+- **Image Input Configuration**: 
+<br />![image](https://user-images.githubusercontent.com/78520309/165913311-8069b48f-f912-47a5-acd5-279dd7d12154.png) <br />
+**Channels**: A channel in this context is the grayscale image of the same size as a color image, made of just one of these primary colors. For instance, an image from a standard digital camera will have a red, green and blue channel. A grayscale image has just one channel. Default is 3, for 3 colour channels which is RGB.<br />
+- **Construct**: The final node to command DL4JRA to start constructing the network as the nodes arranged. <br />
+
+
+
+
 ![image](https://user-images.githubusercontent.com/95666299/156284942-8fb0c51c-c831-4709-9846-82da23b4539f.png)<br />
 
 **How it works? There are two parts:**<br />
