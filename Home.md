@@ -188,8 +188,46 @@ NOTE: Nodes name after being placed on the canvas show different names compared 
 
 ### - Segmentation<br /> 
 Nodes for this component:<br />
-![image](https://user-images.githubusercontent.com/95666299/156284748-8546ba78-14e7-44f9-b728-e54a8e6b084f.png)
-![image](https://user-images.githubusercontent.com/95666299/156284764-3664d0c0-557d-451b-9ec1-33a24bb36d43.png)<br />
+![image](https://user-images.githubusercontent.com/95666299/156284748-8546ba78-14e7-44f9-b728-e54a8e6b084f.png) <br />
+* **Segmentation (S)**: This is the start node for Segmentation network. Use this to specify that this process is Segmentation network process. <br />
+* **Import Unet**: U-Net is a semantic segmentation technique, one of the earlier deep learning segmentation models. Read [here](https://arxiv.org/abs/1505.04597) to understand further about U-Net model. Use this node to import the U-Net model into the network flow. <br />
+* **Configure FineTune**: This node will finetune the model, and you can set the random number generator seed in this configuration node. <br />
+* **Configure Transfer Learning**: To configure the U-Net for the dataset we have set. <br />
+![image](https://user-images.githubusercontent.com/78520309/167360949-78394d48-85be-4703-b676-e0e276c1498a.png) <br />
+**nInName**: The name of the layer that responsible for the node input. Default is conv2d_1. As there is only one nIn name input, **nIn** should be 1(default) too.<br />
+* **Set Output**: This node is to set the output layer for the segmentation model. <br />
+![image](https://user-images.githubusercontent.com/78520309/167363688-693b802e-4587-4e38-bec0-f4e49c9a9941.png) <br />
+**OutputName**: is the name of the output layer. Default is predictActivity. If you faced an error in regards of 'predictActivity', please change it to 'output' (small letters) <br />
+* **Build Transfer Learning**: The final node to command DL4JRA to start building the transfer learning process following how the nodes are arranged. <br />
+
+![image](https://user-images.githubusercontent.com/78520309/167364806-c7eee5cc-6001-44b4-ae9a-2afcc0baa908.png)<br />
+* **Data Start Node**: This node is to start the process of loading and iterating your image dataset for your segmentation training process.
+* **Setup Iterator**: To configure the data iterator. <br />
+![image](https://user-images.githubusercontent.com/78520309/167366771-b9d5624c-6397-4567-8c9f-1bd15307e050.png)<br />
+**Path**: This is where you can put the location address of your dataset folder. <br />
+**BatchSize**: To specify how many number of samples that will be passed through to the network at one time. Default is 2. <br />
+**TrainPerc**: The percentage ratio for dividing the dataset for training and validating purposes. Default is 0.8. <br />
+**Channels**: Default is 1, for grayscale. Segmentation only works with grayscale image, so it is advisable to let it be 1. <br />
+* **Generate Iterator**: The node to tell DL4JRA to start the iterator process. <br /><br />
+Note for **Path**:<br />
+1. If you have a sample data from .deeplearning4j, please change the path to the parent file of your dataset.<br /> 
+For example: 
+> [your home directory].deeplearning4j\data\data-science-bowl-2018\data-science-bowl-2018\data-science-bowl-2018-2\train\inputs 
+<br /> 
+Where [your home directory] is the path to your home directory.
+<br />
+
+2. if you would like to use your own images, please set up your dataset in folders as follows:
+```bash
+└── [parent-folder]
+    ├── inputs
+    └── [mask-folder-name]
+```
+Where [parent-folder] and [mask-folder-name] are user determined folder names. Place the masks in [mask-folder-name] and input the folder name in the node configurations "maskFolderName" like below.
+<br />
+
+3. Mask name should follow the following naming convention [name-of-original-image]_mask.png .<br /><br />
+
 **How it works? It consist of two parts also:**<br />
 `Building Transfer Learning -> Load data and evaluation (train and validate) `<br />
 **1) Building Transfer Learning.** <br />
@@ -197,27 +235,9 @@ Nodes for this component:<br />
 ![image](https://user-images.githubusercontent.com/95666299/153973860-b06a0d69-1baf-4395-ba59-749549c69581.png)<br />
 
 **2) Load data and evaluation (train and validate).**<br />
-> `Data Start node ->  Setup Iterator node -> Generate Iterator node -> Train -> Validate `<br /> 
-![image](https://user-images.githubusercontent.com/95666299/153974316-1715a012-70fc-49c1-8e60-b50b8102bf83.png)<br />
-
-<br /><br />
-
-### - ReTrain pretrained model for Object Detection<br /> 
-Nodes for this component:<br />
-![image](https://user-images.githubusercontent.com/95666299/156284800-19e7af72-1fc4-4862-9588-f5a357bf7b2c.png)
-![image](https://user-images.githubusercontent.com/95666299/156284813-2c299ce5-fcc2-4b06-b7c2-39e8cc0036e2.png)<br />
-**How it works? It consist of two parts also:**<br />
-`Object Detection Dataset -> Train Pretrained model `<br />
-
-**1) Object Detection Dataset.** <br />
-> `Dataset ODetection(S) ->  Load Dataset ODetection node -> Dataset Iterator Odetection node <br />`
-![image](https://user-images.githubusercontent.com/95666299/156282549-3b7fadff-5bb2-4982-a4b0-9d36413f613e.png)<br />
-
-**2) Train Pretrained model.**<br />
-> `StartNode(S) ->  Import New TinyYOLO node __OR__ Load Existing TinyYOLO node -> Configure Transfer Learning node -> Train & Test node ` -> Export NN node<br /> 
-![image](https://user-images.githubusercontent.com/95666299/156281955-51f62311-a073-4040-ad53-4166408b51c6.png)
-
-<br /><br />
+> `Data Start node ->  Setup Iterator node -> Generate Iterator node -> Train (TrainNN or Train No Ui) -> Validate `<br /> 
+![image](https://user-images.githubusercontent.com/78520309/167375900-6e2c4c39-6a10-4492-a9c5-94508054e7f5.png)
+<br />
 
 ### - Controls and Demos
 
@@ -262,30 +282,6 @@ SetOutput node ->
 Setup Iterator node ->
 ![image](https://user-images.githubusercontent.com/95666299/153977215-830818e6-460d-4bd1-b5f4-b712761572b1.png)
 <br />
-Note:
-1. If you have a sample data from .deeplearning4j, please change the path to the parent file of your dataset.<br /> 
-For example: 
-> [your home directory].deeplearning4j\data\data-science-bowl-2018\data-science-bowl-2018\data-science-bowl-2018-2\train\inputs 
-<br /> 
-Where [your home directory] is the path to your home directory.
-<br />
-<br />
-
-2. if you would like to use your own images, please set up your dataset in folders as follows: <br />
-
-***
-```bash
-└── [parent-folder]
-    ├── inputs
-    └── [mask-folder-name]
-```
-***
-<br />
-Where [parent-folder] and [mask-folder-name] are user determined folder names. Place the masks in [mask-folder-name] and input the folder name in the node configurations "maskFolderName" like below.
-<br />
-<br />
-
-3. Mask name should follow the following naming convention [name-of-original-image]_mask.png
 
 <br />
 
@@ -307,6 +303,22 @@ Train node ->
 
 `NOTE: nodes are has not been explained with screenshots but were in the duplicated network screenshot does not requiring user's input`
 
+### - ReTrain pretrained model for Object Detection<br /> 
+Nodes for this component:<br />
+![image](https://user-images.githubusercontent.com/95666299/156284800-19e7af72-1fc4-4862-9588-f5a357bf7b2c.png)
+![image](https://user-images.githubusercontent.com/95666299/156284813-2c299ce5-fcc2-4b06-b7c2-39e8cc0036e2.png)<br />
+**How it works? It consist of two parts also:**<br />
+`Object Detection Dataset -> Train Pretrained model `<br />
+
+**1) Object Detection Dataset.** <br />
+> `Dataset ODetection(S) ->  Load Dataset ODetection node -> Dataset Iterator Odetection node <br />`
+![image](https://user-images.githubusercontent.com/95666299/156282549-3b7fadff-5bb2-4982-a4b0-9d36413f613e.png)<br />
+
+**2) Train Pretrained model.**<br />
+> `StartNode(S) ->  Import New TinyYOLO node __OR__ Load Existing TinyYOLO node -> Configure Transfer Learning node -> Train & Test node ` -> Export NN node<br /> 
+![image](https://user-images.githubusercontent.com/95666299/156281955-51f62311-a073-4040-ad53-4166408b51c6.png)
+
+<br /><br />
 
 ***
 
