@@ -71,7 +71,7 @@ Stands for Load Dataset, you can specify the path of your dataset with the node,
 The purpose of Image preprocess nodes is to give variation of dataset for your image classification model. 
 <br /> * **'Flip'** node will flip your images, according to the axis you set. There's flipping through both X & Y axis or X or Y axis.
 ![image](https://user-images.githubusercontent.com/78520309/165877624-fb1dc73d-074f-4254-8681-7a4547228cc6.png)
-<br /> * **'Rotate'** node will rotate your images, according to the angle you have set.
+<br /> * **'Rotate'** node will rotate your images, according to the angle you have set.<br />
 ![image](https://user-images.githubusercontent.com/78520309/165877873-fc8dedd5-a66a-4a39-802b-c3fdb3832eed.png)
 <br /> * **'Resize'** node will resize your images, according to the dimension you set in the configuration.
 ![image](https://user-images.githubusercontent.com/78520309/165878269-30a16c7e-bf40-43ee-b4ac-717fbf7792b1.png)<br />
@@ -86,10 +86,10 @@ This node is to specify the path of your dataset for your general CSV. Specify t
 ![image](https://user-images.githubusercontent.com/78520309/165881957-05e37dac-ae61-438d-a15f-ad1fe2a393c4.png)<br />
 
 ![image](https://user-images.githubusercontent.com/95666299/156284922-68e9a59f-8c67-4198-87fa-df60b88d1bc0.png)<br />
-- **Multilayer (S)**
+- **Multilayer (S)**: 
 This is the start node for Multilayer network. Use this to specify that this process is a multilayer process.
-- **Multilayer Config**
-To configure the multilayer network.
+- **Multilayer Config**: 
+To configure the multilayer network.<br />
 ![image](https://user-images.githubusercontent.com/78520309/165882911-a7fd82fc-7d74-422c-992f-74056f125bcc.png)<br />
 **Seed**: Seed in machine learning means the initialization state of a pseudo-random number generator. If you use the same seed in another machine/computer, you will get exactly the same pattern of numbers.<br />
 **Learning rate**: To specify the learning rate for the model. 0.001 is default.<br />
@@ -104,7 +104,7 @@ Optimization Algorithm: An optimization algorithm is a procedure which is execut
 **KernelX and KernelY**: Kernel is a filter that is used to extract the features from the images. You can read [this article](https://medium.com/codex/kernels-filters-in-convolutional-neural-network-cnn-lets-talk-about-them-ee4e94f3319) to understand further about Kernels. 2 is default.<br />
 **StrideX and StrideY** : Stride is a parameter of the neural network's filter that modifies the amount of movement over the image or video. 1 is default. <br />![Visualization of how stride in CNN works.](https://qph.fs.quoracdn.net/main-qimg-84e2348d6dc2712ff2bb17262486232b) <br />
 **PaddingX and PaddingY** : Padding refers to the amount of pixels added to an image when it is being processed by the kernel of a CNN. Padding is added to the outer frame of image in order to allow more space for the filter to cover. Adding padding to an image allows CNN to give a more accurate analysis of the image. 0 is default. <br />
-**Nout** : NOut or Node out. Nodes are like neurons in our brains. Node is a computational unit that has one or more weighted input connections, a transfer function that combines the inputs in some way, and an output connection. Read [this article](https://machinelearningmastery.com/how-to-configure-the-number-of-layers-and-nodes-in-a-neural-network/) to understand further about NOut. 10 is default. <br />
+**Nin and Nout** : NIn|(Node In) and NOut|(Node out). Nodes are like neurons in our brains. Node is a computational unit that has one or more weighted input connections, a transfer function that combines the inputs in some way, and an output connection. Read [this article](https://machinelearningmastery.com/how-to-configure-the-number-of-layers-and-nodes-in-a-neural-network/) to understand further about NOut. 10 is default. <br />
 **Dropout** : Dropout are the regularization technique that is used to prevent overfitting in the model. Dropouts usually not advised to use after the convolution layers and usually used after dense layers of network. 0 is default. <br />
 **BiasInit** : For ReLU non-linearities, some people like to use small constant value such as 0.01 for all biases because this ensures that all ReLU units fire in the beginning and therefore obtain and propagate some gradient. However, it is not clear if this provides a consistent improvement (in fact some results seem to indicate that this performs worse) and it is more common to simply use 0 bias initialization. [Quoted from CS231n](https://cs231n.github.io/neural-networks-2/)<br />
 
@@ -120,12 +120,21 @@ Optimization Algorithm: An optimization algorithm is a procedure which is execut
 - **Image Input Configuration**: 
 <br />![image](https://user-images.githubusercontent.com/78520309/165913311-8069b48f-f912-47a5-acd5-279dd7d12154.png) <br />
 **Channels**: A channel in this context is the grayscale image of the same size as a color image, made of just one of these primary colors. For instance, an image from a standard digital camera will have a red, green and blue channel. A grayscale image has just one channel. Default is 3, for 3 colour channels which is RGB.<br />
-- **Construct**: The final node to command DL4JRA to start constructing the network as the nodes arranged. <br />
+- **MultiLayer Construct**: The final node to command DL4JRA to start constructing the network as the nodes arranged. <br />
 
-
-
-
-![image](https://user-images.githubusercontent.com/95666299/156284942-8fb0c51c-c831-4709-9846-82da23b4539f.png)<br />
+![156284942-8fb0c51c-c831-4709-9846-82da23b4539f](https://user-images.githubusercontent.com/78520309/167331508-b096668a-3bfa-41a4-91b1-3ab81cad337a.png)<br />
+* **ComputationGraph Startnode**: This is the start node for Computation Graph network. Use this to specify that this process is ComputationGraph network process. <br />
+* **ComputationGraph Config**: To configure the computationgraph network. <br />
+* **Add Input**: A list of strings telling the network what layers to use as input layers. trainFeatures is the default. Advisable to leave it as default.<br />
+* **Set Output**: A list of strings telling the network what layers to use as output layers. predictActivity is the default. Advisable to leave it as default.<br />
+* **Convolutional**: Convolutional layer configuration, read above to understand what does the configuration meaning and what it does. Advisable to leave it as default. <br />
+* **LSTM**: LSTM (Long-Short Term Memory) layer learns long-term dependencies between time steps in time series and sequence data. Advisable to leave it as default.<br />
+* **Rnn Output Layer**: The final/output layer's configuration for ComputationGraph network.<br />
+![image](https://user-images.githubusercontent.com/78520309/167347546-2a682e11-a395-44e3-b749-835a4aa4c91f.png)<br />
+**RNN format**: For array manipulations. Options available are NCW and NWC, which stands for: (N)umber of samples, (W)idth (or sequence length) and (C)hannels. <br />
+**NIn**: Place nIn the same value as previous nOut to ensure all nodes are connected.<br />
+**NOut**: Number of out nodes for output layer equals to the number of labels we have in the dataset.<br />
+* **ComputationGraph Construct**: The final node to command DL4JRA to start constructing the network as the nodes arranged. <br />
 
 **How it works? There are two parts:**<br />
 `Work with data [load and preprocess(optional)] -> Contrust the Neural network for evaluation (train and validate)`<br />
