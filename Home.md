@@ -305,7 +305,20 @@ Train node ->
 
 ### - ReTrain pretrained model for Object Detection<br /> 
 Nodes for this component:<br />
-![image](https://user-images.githubusercontent.com/95666299/156284800-19e7af72-1fc4-4862-9588-f5a357bf7b2c.png)
+![image](https://user-images.githubusercontent.com/95666299/156284800-19e7af72-1fc4-4862-9588-f5a357bf7b2c.png)<br />
+* **Dataset ODetection (S)**: To start the data iterator for Object Detection dataset. <br />
+* **Load Dataset ODetection**: To load and configure the dataset for iteration.<br />
+![image](https://user-images.githubusercontent.com/78520309/167592181-dcef216b-8953-4804-9170-fe0fcc657188.png) <br />
+**trainPath & testPath**: The address of your folder location for train folder and test folder. Object Detection dataset is a bit different to CNN dataset. <br />
+![image](https://user-images.githubusercontent.com/78520309/167592694-2fb6987d-d2d1-47e0-90cc-4464f01a24e6.png)<br />
+The format of files arrangement as follows:
+```bash
+└── [parent-folder]
+    ├── images files
+    └── [annotations folder]
+```
+Inside the annotations folder are PascalVOC annotations folder of the images file. The annotations files' name is the same as the name of the images files. <br />
+* **Dataset Iterator ODetection**: The node to tell DL4JRA to start the iterator process. <br />
 ![image](https://user-images.githubusercontent.com/95666299/156284813-2c299ce5-fcc2-4b06-b7c2-39e8cc0036e2.png)<br />
 **How it works? It consist of two parts also:**<br />
 `Object Detection Dataset -> Train Pretrained model `<br />
