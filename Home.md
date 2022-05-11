@@ -305,6 +305,9 @@ Train node ->
 
 ### - ReTrain pretrained model for Object Detection<br /> 
 Nodes for this component:<br />
+![image](https://user-images.githubusercontent.com/78520309/167762310-41655243-1e49-466f-a5d8-32547683bc03.png) <br />
+* **Train & Test**: To start the train and test process of the transfer learning. You can specify the number of epochs of the training process.<br />
+
 ![image](https://user-images.githubusercontent.com/95666299/156284800-19e7af72-1fc4-4862-9588-f5a357bf7b2c.png)<br />
 * **Dataset ODetection (S)**: To start the data iterator for Object Detection dataset. <br />
 * **Load Dataset ODetection**: To load and configure the dataset for iteration.<br />
@@ -319,7 +322,15 @@ The format of files arrangement as follows:
 ```
 Inside the annotations folder are PascalVOC annotations folder of the images file. The annotations files' name is the same as the name of the images files. <br />
 * **Dataset Iterator ODetection**: The node to tell DL4JRA to start the iterator process. <br />
-![image](https://user-images.githubusercontent.com/95666299/156284813-2c299ce5-fcc2-4b06-b7c2-39e8cc0036e2.png)<br />
+
+![image](https://user-images.githubusercontent.com/78520309/167757910-a74a0efc-d586-4ca7-b100-25ea71145347.png)<br />
+* **StartNode(s)** : This is the start node for Object Detection Pretrained network. Use this to specify that this process is Object Detection Pretrained model process.<br />
+* **Import New TinyYolo** : This node is to import TinyYolo model and structure to start the transfer learning process by using TinyYOLO as the base model. <br />
+* **Import Yolo2**: This node is to import YOLOv2 model and structure to start the transfer learning process by using YOLOv2 as the base model. <br />
+* **Load Existing Model**: This node is to import the existing custom TinyYOLO model that we have trained earlier. <br />
+* **Configure Transfer Learning**: To configure the learning process, you can specify the learning rate for your model to train with. <br />
+
+
 **How it works? It consist of two parts also:**<br />
 `Object Detection Dataset -> Train Pretrained model `<br />
 
