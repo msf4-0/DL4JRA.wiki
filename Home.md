@@ -56,9 +56,17 @@ Three components:<br />
 - [Neural Network](#--neural-network)<br />
 - [Segmentation](#--segmentation)<br />
 - [ReTrain pretrained model for Object Detection](#--retrain-pretrained-model-for-object-detection)<br />
-- [Controls and Demos](#--controls-and-demos)<br />
+- [Controls and Demos](#--controls-and-demos)<br /><br />
 
-<br />
+### - Controls and Demos
+**Controls**<br /> 
+- drag and drop nodes from tool panel to canvas.
+- double click on dropped nodes to configure details.
+- click on any dropped nodes, and backspace to delete any drop nodes.
+- click on CONSTRUCT button to run the network built.
+- Export node can be added for [Neural Network](#--neural-network) and [ReTrain pretrained model for Object Detection](#--retrain-pretrained-model-for-object-detection) components.
+- below image shows where is CONSTRUCT button and Export node are located:
+![image](https://user-images.githubusercontent.com/95666299/156285524-92a4f07f-bfb6-4c3a-bdab-3d547437cd3c.png)
 
 ### - Neural Network
 Nodes for this component:<br />
@@ -182,9 +190,11 @@ NOTE: Nodes name after being dropped to the canvas shows different name as befor
 _b). ComputationGraph Configuration Network_ <br />
 > `ComputationGraph (S) ->  ComputationGraph Config -> Add Input node -> Set Output node -> ... layer nodes ... -> Rnn OutputLayer node -> ComputationGraph Construct node -> Train -> Validate `<br />
 ![image](https://user-images.githubusercontent.com/95666299/154034629-cb233b21-d3e4-478e-ad82-b9bcfb7e39d1.png)
-NOTE: Nodes name after being placed on the canvas show different names compared to when they are on the toolbar.<br /> 
+NOTE: Nodes name after being placed on the canvas show different names compared to when they are on the toolbar.<br /> <br />
 
-<br /><br />
+**Demo Neural network classifier construction for object detection with videos**<br /> 
+How to construct? link to [DEMO.](https://drive.google.com/file/d/1a0_c9MN0yBg0oeqbqmL_s_diExg0XmSi/view?usp=sharing)<br /> 
+How to use? link to [DEMO.](https://drive.google.com/file/d/1AIcnxx9oglnFjHwYhw5J8YzUq8vBbx78/view?usp=sharing)<br /> 
 
 ### - Segmentation<br /> 
 Nodes for this component:<br />
@@ -238,21 +248,6 @@ Where [parent-folder] and [mask-folder-name] are user determined folder names. P
 > `Data Start node ->  Setup Iterator node -> Generate Iterator node -> Train (TrainNN or Train No Ui) -> Validate `<br /> 
 ![image](https://user-images.githubusercontent.com/78520309/167375900-6e2c4c39-6a10-4492-a9c5-94508054e7f5.png)
 <br />
-
-### - Controls and Demos
-
-**Controls**<br /> 
-- drag and drop nodes from tool panel to canvas.
-- double click on dropped nodes to configure details.
-- click on any dropped nodes, and backspace to delete any drop nodes.
-- click on CONSTRUCT button to run the network built.
-- Export node can be added for [Neural Network](#--neural-network) and [ReTrain pretrained model for Object Detection](#--retrain-pretrained-model-for-object-detection) components.
-- below image shows where is CONSTRUCT button and Export node are located:
-![image](https://user-images.githubusercontent.com/95666299/156285524-92a4f07f-bfb6-4c3a-bdab-3d547437cd3c.png)
-
-**Demo Neural network classifier construction for object detection with videos**<br /> 
-How to construct? link to [DEMO.](https://drive.google.com/file/d/1a0_c9MN0yBg0oeqbqmL_s_diExg0XmSi/view?usp=sharing)<br /> 
-How to use? link to [DEMO.](https://drive.google.com/file/d/1AIcnxx9oglnFjHwYhw5J8YzUq8vBbx78/view?usp=sharing)<br /> 
 
 **Demo Segmentation construction with screen shots**<br /> 
 
@@ -340,19 +335,13 @@ Inside the annotations folder are PascalVOC annotations folder of the images fil
 
 **2) Train Pretrained model.**<br />
 > `StartNode(S) ->  Import New TinyYOLO node __OR__ Load Existing TinyYOLO node -> Configure Transfer Learning node -> Train & Test node ` -> Export NN node<br /> 
-![image](https://user-images.githubusercontent.com/95666299/156281955-51f62311-a073-4040-ad53-4166408b51c6.png)
-
-<br /><br />
+![image](https://user-images.githubusercontent.com/95666299/156281955-51f62311-a073-4040-ad53-4166408b51c6.png)<br /><br />
 
 ***
-
-
 ##  Object Detection using Pretrained Model (Tiny YOLO)
 Watch the first [DEMO](https://drive.google.com/file/d/13cNP4LdTMTxUCRvD4vAovGpvZcEGIc2W/view?usp=sharing) about Object Detection with original TinyYOLO.<br />
 The second [DEMO](https://drive.google.com/file/d/11i4D2Q8s8bbqDW95oN8_c-HvtbOO1lJN/view?usp=sharing) about Object Detection with Retrained TinyYOLO in DL4JRA. <br />
 Here, [an earlier DEMO](https://drive.google.com/file/d/1VPqH6k6Tfm1CZUKhCaRd2RQPznwGOGYk/view?usp=sharing) about Object Detection with  original TinyYOLO, this video contained how LOGGING button works.
-
-
 ***
 
 ## Object Classification Deployment
