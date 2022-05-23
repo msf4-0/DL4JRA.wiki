@@ -1,5 +1,7 @@
 # DL4JRA WIKI
 
+Tutorial videos can be referred [here](https://www.youtube.com/playlist?list=PLbWsVSnWrGu-gcjabtTsqRLRh3Mh5LR2o). (Dated May 2022)
+
 ***
 
 ## **DL4JRA Features**
